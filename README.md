@@ -2,6 +2,10 @@
 
 RecruitRank AI is a hybrid semantic candidate ranking engine for the Redrob Data & AI Challenge. It reads the released Senior AI Engineer job description, scores the candidate pool, and writes a validated top-100 CSV submission.
 
+Repository: `https://github.com/SameerSingh61/RecruitRank_AI`
+
+Sandbox: `https://colab.research.google.com/drive/16ewNITqWZTYGRcfUSjyYO7Lzm5N-WuKq?usp=sharing`
+
 ## Problem Statement
 
 The challenge is not to find candidates with the most AI keywords. The goal is to rank candidates the way a strong recruiter would: reward real production evidence in retrieval, ranking, embeddings, LLM/RAG, Python, evaluation, and product engineering, while down-weighting weak career history, inactive profiles, long notice periods, and suspicious keyword-heavy profiles.
@@ -21,21 +25,33 @@ The pipeline combines:
 
 ## Architecture
 
-```text
-Dataset
--> Data Loading
--> Job Description Parser
--> Candidate Profile Builder
--> Feature Extraction
--> Rule-Based Scoring
--> Semantic Scoring
--> Behavioral Scoring
--> Red Flag Detection
--> Hybrid Ranking
--> Optional LLM Re-ranking Hook
--> Reasoning Generator
--> Final Top 100 CSV
--> Validation Script
+```mermaid
+flowchart TD
+    A[Released Hackathon Data] --> B[Data Loading]
+    B --> C[Job Description Parser]
+    B --> D[Candidate Profile Builder]
+    C --> E[Feature Extraction]
+    D --> E
+
+    E --> F[Semantic Scoring<br/>TF-IDF + TruncatedSVD LSA]
+    E --> G[Career Evidence Scoring<br/>Retrieval, Ranking, RAG, Production ML]
+    E --> H[Skill, Experience, Title Scoring]
+    E --> I[Behavioral Signal Scoring<br/>Activity, Response, Notice, Verification]
+    E --> J[Location Fit Scoring]
+    E --> K[Red Flag Detection<br/>Buzzwords, Weak History, Honeypot-like Patterns]
+
+    F --> L[Hybrid Weighted Ranker]
+    G --> L
+    H --> L
+    I --> L
+    J --> L
+    K --> L
+
+    L --> M[Optional LLM Re-ranking Hook<br/>Disabled by Default]
+    M --> N[Reasoning Generator]
+    N --> O[Top 300 Audit Output]
+    N --> P[Final Top 100 CSV]
+    P --> Q[Validation Script]
 ```
 
 The optional LLM hook is disabled by default. The final challenge run should use the local CPU-only path with no external API calls.
@@ -101,6 +117,16 @@ python data/validate_submission.py team_xxx.csv
 
 Replace `team_xxx.csv` with the actual registered participant or team ID filename required by the portal.
 
+## Portal Output
+
+The official challenge specification defines the ranked output as a CSV file, and `outputs/final_submission.csv` is the validated source of truth. If the portal upload field asks for XLSX, convert the same validated CSV without changing the ranking:
+
+```bash
+python -c "import pandas as pd; pd.read_csv('outputs/final_submission.csv').to_excel('final_submission.xlsx', index=False)"
+```
+
+Upload `final_submission.xlsx` only when the portal explicitly requires spreadsheet/XLSX format. Otherwise, upload the registered team/participant CSV.
+
 ## Colab Sandbox
 
 The recommended sandbox is a simple Google Colab notebook. The sandbox should prove that the code runs end to end without requiring a UI.
@@ -108,10 +134,19 @@ The recommended sandbox is a simple Google Colab notebook. The sandbox should pr
 Suggested Colab cells:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/RecruitRank_AI.git
-cd RecruitRank_AI
-pip install -r requirements.txt
-python main.py --sample
+!git clone https://github.com/SameerSingh61/RecruitRank_AI.git
+%cd RecruitRank_AI
+!pip install -r requirements.txt
+!python main.py --sample
+```
+
+Inspect the sandbox output:
+
+```python
+import pandas as pd
+
+df = pd.read_csv("outputs/sandbox_ranked_candidates.csv")
+df.head(10)
 ```
 
 Sample mode uses `data/sample_candidates.json` and writes separate demo outputs:
@@ -126,9 +161,10 @@ Sample mode is only for the sandbox demo. It does not replace the official full-
 
 - GitHub repo with clean, complete, working code.
 - Deck/PDF explaining the architecture, ranking logic, red flags, runtime, and why this is not keyword matching.
-- Official ranked CSV uploaded as the registered participant/team ID filename.
+- Official ranked CSV kept as `outputs/final_submission.csv` and validated locally.
+- Ranked portal file uploaded as the registered participant/team ID CSV, or as `final_submission.xlsx` if the portal field requires XLSX.
 - Sandbox link, preferably Colab, showing `python main.py --sample`.
-- Metadata from `data/submission_metadata_template.yaml`.
+- Root metadata file included as `submission_metadata.yaml`.
 - No Streamlit dependency required.
 - No network/API calls during the official ranking step.
 - Optional LLM reranking left disabled for the final challenge run.
