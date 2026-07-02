@@ -1,0 +1,50 @@
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Local environments and secrets
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# OS and editor files
+.DS_Store
+._*
+__MACOSX/
+.vscode/
+.idea/
+
+# Extracted challenge bundle duplicates
+\[PUB\] India_runs_data_and_ai_challenge/
+*.zip
+*.tar
+*.tar.gz
+
+# Large released candidate pool.
+# Keep small public reference files in data/, but do not commit the full 100K pool.
+data/candidates.jsonl
+data/candidates.jsonl.gz
+
+# Generated ranking outputs.
+# The official CSV is submitted separately with the registered team/participant filename.
+outputs/
+team_*.csv
+participant_*.csv
+submission.csv
+final_submission.csv
+
+# Notebook and local analysis artifacts
+.ipynb_checkpoints/
+*.tmp
+*.log
