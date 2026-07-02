@@ -1,0 +1,62 @@
+team_name: "DivineHackers"
+
+primary_contact:
+  name: "Durgesh Kumar"
+  email: "durgeshkumar83928137@gmail.com"
+  phone: "+91-7895690245"
+
+team_members:
+  - name: "Durgesh Kumar"
+    email: "durgeshkumar83928137@gmail.com"
+  - name: "Sameer Singh"
+    email: "sameer.singh.4261@gmail.com"
+  - name: "Urmila Saini"
+    email: "urmilasaini067@gmail.com"
+  - name: "Manas Singh"
+    email: "msd25027@iiitl.ac.in"
+
+github_repo: "https://github.com/SameerSingh61/RecruitRank_AI"
+sandbox_link: "https://colab.research.google.com/drive/16ewNITqWZTYGRcfUSjyYO7Lzm5N-WuKq?usp=sharing"
+reproduce_command: "python main.py"
+
+compute:
+  platform: "MacBook Pro M2"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.11.4"
+  os: "macOS 14.2"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+ai_tools_used:
+  - "ChatGPT / Codex"
+  - "GitHub Copilot"
+
+ai_usage_summary: |
+  ChatGPT/Codex was used as an engineering assistant for architecture discussion,
+  code implementation, debugging, documentation, and submission-readiness review.
+  GitHub Copilot was used for autocomplete where available. The final ranking is
+  generated locally by the submitted Python code using the released dataset, and
+  no hosted LLM/API calls are made during the ranking step.
+
+methodology_summary: |
+  RecruitRank AI is a hybrid candidate ranking engine for the Senior AI Engineer
+  role. It combines local LSA semantic similarity with explicit career-evidence
+  scoring for retrieval, vector search, ranking systems, recommendation systems,
+  embeddings, production ML, and LLM/RAG work. It also scores skill fit,
+  experience range, title fit, location fit, and Redrob behavioral signals such
+  as activity, response rate, notice period, verification, and relocation
+  willingness. Red-flag penalties down-rank buzzword-only profiles,
+  non-technical roles, weak career history, very junior candidates, inactive
+  candidates, long notice periods, and suspicious repeated career descriptions.
+  The final output is an explainable top-100 shortlist generated locally on CPU
+  with no network calls.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true

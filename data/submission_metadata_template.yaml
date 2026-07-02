@@ -30,12 +30,12 @@ github_repo: "https://github.com/YOUR_USERNAME/YOUR_REPO"
 # Required. Must be reachable. Private repos OK if you can grant organizer
 # access at Stage 3 (the email to add will be communicated then).
 
-sandbox_link: "https://huggingface.co/spaces/YOUR_USERNAME/redrob-ranker"
+sandbox_link: "https://colab.research.google.com/drive/16ewNITqWZTYGRcfUSjyYO7Lzm5N-WuKq?usp=sharing"
 # Required. A working hosted environment where the ranker can be run on a small
 # candidate sample. See Section 10.5 of submission_spec.md for acceptable
 # platforms (HuggingFace Spaces, Streamlit Cloud, Replit, Colab, Docker, Binder).
 
-reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+reproduce_command: "python main.py"
 # The single command that produces submission.csv from candidates.jsonl.
 # Should run end-to-end within 5 minutes on CPU with 16GB RAM and no network.
 
@@ -60,30 +60,32 @@ compute:
 # may verify these declarations against your code; declarations that contradict
 # your code or your interview are flagged.
 ai_tools_used:
-  - "Claude"        # e.g. for architecture discussion, code review
-  - "GitHub Copilot"  # e.g. for autocomplete
+  - "ChatGPT / Codex"        # Used for implementation support, debugging, review, and documentation
+  - "GitHub Copilot"         # Used for autocomplete where available
   # Other options: "ChatGPT", "Cursor", "Gemini", "Codeium", "Other", "None"
 
 ai_usage_summary: |
-  Briefly describe how AI tools were used. Examples:
-  - "Used Claude for code review and architectural discussion. Used Copilot for autocomplete.
-     No candidate data was fed to any LLM."
-  - "Used ChatGPT to debug Python issues and Cursor for refactoring."
-  - "No AI tools used."
+  ChatGPT/Codex was used as an engineering assistant for architecture discussion,
+  code implementation, debugging, documentation, and submission-readiness review.
+  GitHub Copilot was used for autocomplete where available. The final ranking is
+  generated locally by the submitted Python code using the released dataset, and
+  no hosted LLM/API calls are made during the ranking step.
 
 # ============================================================================
 # Approach summary (optional but recommended)
 # ============================================================================
 methodology_summary: |
-  ≤200 word summary of your approach. Strongly recommended.
-
-  Example:
-  "Rule-based ranker with explicit reasoning capture. Five scoring components
-  (skills, title+career, experience years, location, education) combined with
-  a multiplicative behavioral-signal modifier. The title component is the
-  decisive signal against keyword-stuffer traps; an endorsement-and-duration
-  trust multiplier on skills catches lazy keyword stuffing. Runtime is ~10
-  seconds for 50K candidates on CPU."
+  RecruitRank AI is a hybrid candidate ranking engine for the Senior AI Engineer
+  role. It combines local LSA semantic similarity with explicit career-evidence
+  scoring for retrieval, vector search, ranking systems, recommendation systems,
+  embeddings, production ML, and LLM/RAG work. It also scores skill fit,
+  experience range, title fit, location fit, and Redrob behavioral signals such
+  as activity, response rate, notice period, verification, and relocation
+  willingness. Red-flag penalties down-rank buzzword-only profiles,
+  non-technical roles, weak career history, very junior candidates, inactive
+  candidates, long notice periods, and suspicious repeated career descriptions.
+  The final output is an explainable top-100 shortlist generated locally on CPU
+  with no network calls.
 
 # ============================================================================
 # Declarations
@@ -92,5 +94,5 @@ declarations:
   read_submission_spec: true        # I have read submission_spec.md in full
   code_is_original_work: true       # My code is my team's original work (using AI as a tool is fine)
   no_collusion: true                # I have not coordinated my submission with other teams
-  honeypot_check_done: false        # OPTIONAL — set true if you explicitly checked for honeypots in your ranking
+  honeypot_check_done: true         # OPTIONAL — set true if you explicitly checked for honeypots in your ranking
   reproduction_tested: true         # I have tested that my reproduce_command runs end-to-end
