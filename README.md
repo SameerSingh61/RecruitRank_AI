@@ -2,9 +2,9 @@
 
 RecruitRank AI is a hybrid semantic candidate ranking engine for the Redrob Data & AI Challenge. It reads the released Senior AI Engineer job description, scores the candidate pool, and writes a validated top-100 CSV submission.
 
-Repository: `https://github.com/SameerSingh61/RecruitRank_AI`
+Repository: [RecruitRank_AI](https://github.com/SameerSingh61/RecruitRank_AI)
 
-Sandbox: `https://colab.research.google.com/drive/16ewNITqWZTYGRcfUSjyYO7Lzm5N-WuKq?usp=sharing`
+Sandbox: [Google Colab demo](https://colab.research.google.com/drive/16ewNITqWZTYGRcfUSjyYO7Lzm5N-WuKq?usp=sharing)
 
 ## Problem Statement
 
